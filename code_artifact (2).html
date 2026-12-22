@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="te" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>వాస్తవం - నిజం... నిర్భయంగా... | తెలంగాణ తాజా వార్తలు</title>
+    <!-- PWA / APK Readiness Meta Tags -->
+    <meta name="theme-color" content="#dc2626">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="వాస్తవం">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#dc2626',
+                            dark: '#991b1b',
+                            light: '#fef2f2'
+                        }
+                    },
+                    fontFamily: {
+                        telugu: ['"Noto Sans Telugu"', 'sans-serif'],
+                        heading: ['"Ramabhadra"', '"Noto Sans Telugu"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts for crisp Telugu typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Ramabhadra&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans Telugu', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-heading {
+            font-family: 'Ramabhadra', 'Noto Sans Telugu', sans-serif;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.25); }
+        }
+        .pulse-dot {
+            animation: pulseDot 1.6s infinite;
+        }
+        @keyframes tickerScroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-ticker {
+            display: inline-block;
+            white-space: nowrap;
+            animation: tickerScroll 26s linear infinite;
+        }
+        .animate-ticker:hover {
+            animation-play-state: paused;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0.7; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-200 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex justify-center min-h-screen overflow-hidden">
+
+    <!-- Mobile App Shell Container -->
+    <div class="w-full max-w-md bg-slate-50 dark:bg-slate-900 h-screen flex flex-col relative shadow-2xl overflow-hidden border-x border-slate-300/60 dark:border-slate-800">
+
+        <!-- Sticky Top Header -->
+        <header class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 flex items-center justify-between z-20 shrink-0">
+            <!-- Brand Logo & Name -->
+            <div onclick="switchTab('home')" class="flex items-center gap-2.5 cursor-pointer select-none">
+                <!-- Custom Vaastavam SVG Logo Emblem -->
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-red to-rose-800 flex items-center justify-center shadow-md shadow-red-600/25 shrink-0">
+                    <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 10L20 31L32 10H26.5L20 22L13.5 10H8Z" fill="white"/>
+                        <circle cx="20" cy="10" r="3" fill="#fecaca"/>
+                        <path d="M16 33H24" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-heading tracking-wide leading-none text-brand-red flex items-center gap-1.5">
+                        వాస్తవం
+                        <span class="w-2 h-2 rounded-full bg-brand-red pulse-dot inline-block"></span>
+                    </h1>
+                    <p class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1">
+                        <span id="live-status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+                        <span id="live-status-text">నిజం... నిర్భయంగా...</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Header Action Icons -->
+            <div class="flex items-center gap-1">
+                <button onclick="toggleSearch()" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors" aria-label="శోధించండి">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                </button>
+                <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors" aria-label="థీమ్ మార్చండి">
+                    <i id="theme-icon" data-lucide="moon" class="w-5 h-5"></i>
+                </button>
+                <button onclick="openProfileModal()" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1" aria-label="ప్రొఫైల్">
+                    <div id="header-user-avatar" class="w-7 h-7 rounded-full bg-red-100 dark:bg-red-900/40 text-brand-red flex items-center justify-center text-xs font-extrabold border border-red-200 dark:border-red-800">
+                        <i data-lucide="user" class="w-4 h-4"></i>
+                    </div>
+                </button>
+            </div>
+        </header>
+
+        <!-- Expandable Live Search Bar -->
+        <div id="search-bar-container" class="hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 z-20 shrink-0">
+            <div class="relative flex items-center">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3"></i>
+                <input id="search-input" type="text" oninput="handleSearch(this.value)" placeholder="వార్తలు, జిల్లాలు, విలేకరుల కోసం వెతకండి..." class="w-full bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm rounded-xl pl-9 pr-9 py-2 focus:outline-none focus:ring-2 focus:ring-brand-red/40">
+                <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <i data-lucide="x-circle" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Viewport -->
+        <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar pb-24">
+
+            <!-- VIEW 1: HOME FEED -->
+            <section id="view-home" class="block">
+                <!-- Breaking News Ticker -->
+                <div class="bg-brand-red text-white text-xs font-bold py-1.5 px-3 flex items-center gap-2 overflow-hidden">
+                    <span class="bg-white text-brand-red px-2 py-0.5 rounded text-[10px] font-extrabold shrink-0 uppercase tracking-wide flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-red pulse-dot"></span>
+                        తాజా
+                    </span>
+                    <div class="overflow-hidden flex-1 whitespace-nowrap">
+                        <div id="breaking-ticker-text" class="animate-ticker">
+                            వాస్తవం - నిజం... నిర్భయంగా... తెలంగాణ 33 జిల్లాల తాజా వార్తలను రియల్-టైమ్‌లో ఇక్కడ చదవండి మరియు ప్రచురించండి...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sticky Category Chips & District Selector -->
+                <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md sticky top-0 z-10 border-b border-slate-200/80 dark:border-slate-800/80 py-2">
+                    <div id="category-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar px-4">
+                        <!-- Rendered via JS -->
+                    </div>
+                    <div class="px-4 pt-2 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-red shrink-0"></i>
+                            <select id="home-district-filter" onchange="selectDistrict(this.value)" class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-bold px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-red/40">
+                                <!-- Populated via JS -->
+                            </select>
+                        </div>
+                        <span id="article-count" class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold shrink-0"></span>
+                    </div>
+                </div>
+
+                <!-- Featured Hero Card -->
+                <div id="hero-container" class="px-4 pt-3">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <!-- Feed Section Heading -->
+                <div class="px-4 pt-4 pb-2 flex items-center justify-between">
+                    <h2 id="feed-heading" class="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                        <span class="w-1 h-4 bg-brand-red rounded-full"></span>
+                        తాజా వార్తలు
+                    </h2>
+                    <button onclick="switchTab('districts')" class="text-[11px] font-bold text-brand-red hover:underline flex items-center gap-0.5">
+                        33 జిల్లాలు <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- News Cards List -->
+                <div id="news-feed-list" class="px-4 space-y-3.5 pb-4">
+                    <!-- Rendered via JS -->
+                </div>
+            </section>
+
+            <!-- VIEW 2: ALL 33 DISTRICTS -->
+            <section id="view-districts" class="hidden px-4 py-4 animate-fade-in">
+                <div class="mb-4">
+                    <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-brand-red"></i>
+                        తెలంగాణ 33 జిల్లాలు
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">మీ జిల్లా వార్తలను వెంటనే చూడటానికి జిల్లాను ఎంచుకోండి.</p>
+                </div>
+                <div id="districts-grid" class="grid grid-cols-2 gap-2.5 pb-4">
+                    <!-- Populated via JS -->
+                </div>
+            </section>
+
+            <!-- VIEW 3: PUBLISH STUDIO -->
+            <section id="view-publish" class="hidden px-4 py-4 animate-fade-in">
+                <div class="mb-4">
+                    <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="pen-square" class="w-5 h-5 text-brand-red"></i>
+                        కొత్త వార్త ప్రచురించండి
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">మీ వార్త <strong class="text-brand-red">వాస్తవం</strong> ద్వారా తెలంగాణ వ్యాప్తంగా లైవ్‌లో కనిపిస్తుంది.</p>
+                </div>
+
+                <form id="publish-form" onsubmit="handlePublishSubmit(event)" class="space-y-4">
+                    <!-- Title -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">శీర్షిక (Headline) <span class="text-brand-red">*</span></label>
+                        <input type="text" id="pub-title" required placeholder="ఆకర్షణీయమైన వార్త శీర్షికను రాయండి..." class="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red/50 focus:border-brand-red transition-all">
+                    </div>
+
+                    <!-- Category & District -->
+                    <div class="grid grid-cols-1 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">వర్గం <span class="text-brand-red">*</span></label>
+                            <select id="pub-category" required class="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red/50 focus:border-brand-red">
+                                <!-- Populated via JS -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Publish to ALL 33 Telangana Districts Toggle -->
+                    <div class="bg-red-50/70 dark:bg-red-900/15 border border-red-200 dark:border-red-800/40 rounded-2xl p-3.5 space-y-3">
+                        <label class="flex items-center justify-between cursor-pointer gap-3">
+                            <div class="flex items-start gap-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-brand-red/10 dark:bg-brand-red/20 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="globe" class="w-4 h-4 text-brand-red"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs font-extrabold text-slate-900 dark:text-white leading-snug">తెలంగాణలోని అన్ని 33 జిల్లాలలో పబ్లిష్ చేయండి</span>
+                                    <span class="block text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">ఈ వార్త 33 జిల్లాల పాఠకులందరికీ కనిపిస్తుంది</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" id="pub-all-districts" checked onchange="toggleAllDistrictsMode(this.checked)" class="w-5 h-5 accent-red-600 rounded shrink-0">
+                        </label>
+
+                        <!-- Multi-Select 33 Districts Checklist (Shown when toggle is OFF) -->
+                        <div id="pub-districts-picker" class="hidden pt-2 border-t border-red-200/70 dark:border-red-800/40 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span id="pub-selected-count" class="text-[11px] font-bold text-brand-red">0 జిల్లాలు ఎంచుకోబడ్డాయి</span>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="selectAllPublishDistricts(true)" class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-brand-red text-white hover:bg-red-700 transition-colors">అన్నీ ఎంచుకోండి</button>
+                                    <button type="button" onclick="selectAllPublishDistricts(false)" class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 transition-colors">క్లియర్ చేయండి</button>
+                                </div>
+                            </div>
+                            <div id="pub-districts-checklist" class="grid grid-cols-2 gap-1.5 max-h-52 overflow-y-auto pr-1">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Author -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">విలేకరి పేరు <span class="text-brand-red">*</span></label>
+                        <input type="text" id="pub-author" required placeholder="మీ పేరు లేదా విలేకరి పేరు" class="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red/50 focus:border-brand-red">
+                    </div>
+
+                    <!-- Summary -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">సంక్షిప్త వివరణ (Summary) <span class="text-brand-red">*</span></label>
+                        <textarea id="pub-summary" rows="2" required placeholder="వార్తలోని ముఖ్య విషయాన్ని 1-2 వాక్యాలలో రాయండి..." class="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red/50 focus:border-brand-red"></textarea>
+                    </div>
+
+                    <!-- Full Content -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">పూర్తి వార్త (Content) <span class="text-brand-red">*</span></label>
+                        <textarea id="pub-content" rows="5" required placeholder="వార్త పూర్తి వివరాలను ఇక్కడ రాయండి..." class="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red/50 focus:border-brand-red"></textarea>
+                    </div>
+
+                    <!-- Direct Photo Upload -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">ఫోటో అప్‌లోడ్ చేయండి (ఐచ్ఛికం)</label>
+                        <label for="pub-photo-file" class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-4 cursor-pointer hover:border-brand-red hover:bg-red-50/40 dark:hover:bg-red-900/10 transition-all text-center">
+                            <i data-lucide="image-plus" class="w-6 h-6 text-brand-red mb-1"></i>
+                            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">ఫోటోను ఎంచుకోండి లేదా ఇక్కడ వేయండి</span>
+                            <span class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">JPG, PNG (ఆటోమేటిక్‌గా కంప్రెస్ చేయబడుతుంది)</span>
+                            <input type="file" id="pub-photo-file" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden">
+                        </label>
+                        <!-- Photo Preview -->
+                        <div id="pub-photo-preview-container" class="hidden mt-2 relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
+                            <img id="pub-photo-preview" src="" alt="Preview" class="w-full h-40 object-cover">
+                            <button type="button" onclick="removeUploadedPhoto()" class="absolute top-2 right-2 bg-black/70 hover:bg-black text-white p-1.5 rounded-full shadow transition-colors" title="ఫోటో తొలగించండి">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Optional Image URL -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">చిత్రం URL (ఐచ్ఛికం)</label>
+                        <input type="url" id="pub-image-url" placeholder="https://example.com/photo.jpg" class="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red/50 focus:border-brand-red">
+                    </div>
+
+                    <!-- Card Theme Selector -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">కార్డ్ రంగు థీమ్ ఎంచుకోండి</label>
+                        <div class="flex items-center gap-3">
+                            <button type="button" onclick="selectGradient(0)" data-idx="0" class="grad-opt w-9 h-9 rounded-full bg-gradient-to-br from-red-600 to-rose-900 ring-2 ring-offset-2 ring-brand-red dark:ring-offset-slate-900 transition-all"></button>
+                            <button type="button" onclick="selectGradient(1)" data-idx="1" class="grad-opt w-9 h-9 rounded-full bg-gradient-to-br from-blue-600 to-indigo-900 transition-all"></button>
+                            <button type="button" onclick="selectGradient(2)" data-idx="2" class="grad-opt w-9 h-9 rounded-full bg-gradient-to-br from-emerald-500 to-teal-900 transition-all"></button>
+                            <button type="button" onclick="selectGradient(3)" data-idx="3" class="grad-opt w-9 h-9 rounded-full bg-gradient-to-br from-amber-500 to-orange-800 transition-all"></button>
+                            <button type="button" onclick="selectGradient(4)" data-idx="4" class="grad-opt w-9 h-9 rounded-full bg-gradient-to-br from-purple-600 to-fuchsia-900 transition-all"></button>
+                        </div>
+                    </div>
+
+                    <!-- Breaking News Toggle -->
+                    <label class="flex items-center justify-between bg-red-50 dark:bg-red-900/20 border border-red-200/70 dark:border-red-800/40 rounded-xl px-3.5 py-3 cursor-pointer">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="zap" class="w-4 h-4 text-brand-red"></i>
+                            <span class="text-xs font-bold text-slate-800 dark:text-slate-100">బ్రేకింగ్ న్యూస్‌గా గుర్తించండి</span>
+                        </div>
+                        <input type="checkbox" id="pub-breaking" class="w-4 h-4 accent-red-600 rounded">
+                    </label>
+
+                    <!-- Submit -->
+                    <button id="pub-submit-btn" type="submit" class="w-full bg-gradient-to-r from-brand-red to-rose-700 hover:from-red-700 hover:to-rose-800 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-red-600/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2 text-sm">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        వాస్తవంలో ప్రచురించండి
+                    </button>
+                </form>
+            </section>
+
+            <!-- VIEW 4: SAVED BOOKMARKS -->
+            <section id="view-saved" class="hidden px-4 py-4 animate-fade-in">
+                <div class="mb-4">
+                    <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="bookmark" class="w-5 h-5 text-brand-red"></i>
+                        సేవ్ చేసిన వార్తలు
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">మీరు తర్వాత చదవడానికి భద్రపరిచిన కథనాలు.</p>
+                </div>
+                <div id="saved-list" class="space-y-3.5 pb-4"></div>
+            </section>
+
+            <!-- VIEW 5: MY POSTS -->
+            <section id="view-myposts" class="hidden px-4 py-4 animate-fade-in">
+                <div class="mb-4">
+                    <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-5 h-5 text-brand-red"></i>
+                        నా పోస్ట్‌లు
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">మీరు వాస్తవం యాప్‌లో ప్రచురించిన వార్తలు.</p>
+                </div>
+                <div id="myposts-list" class="space-y-3.5 pb-4"></div>
+            </section>
+
+            <!-- VIEW 6: ADMIN PANEL -->
+            <section id="view-admin" class="hidden px-4 py-4 animate-fade-in">
+                <div class="mb-4 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-brand-red"></i>
+                            అడ్మిన్ ప్యానెల్
+                        </h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">వార్తల ఆమోదం, బ్రేకింగ్ న్యూస్ మరియు నిర్వహణ.</p>
+                    </div>
+                    <button onclick="switchTab('home')" class="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg">
+                        హోమ్
+                    </button>
+                </div>
+
+                <!-- Admin Stats Cards -->
+                <div id="admin-stats" class="grid grid-cols-2 gap-2.5 mb-5">
+                    <!-- Populated via JS -->
+                </div>
+
+                <h3 class="text-xs font-bold text-slate-700 dark:text-slate-300 mb-2.5 flex items-center gap-1.5">
+                    <span class="w-1 h-3.5 bg-brand-red rounded-full"></span>
+                    అన్ని వార్తలు (నిర్వహణ)
+                </h3>
+                <div id="admin-articles-list" class="space-y-3 pb-4">
+                    <!-- Populated via JS -->
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1.5 py-2 flex items-center justify-around absolute bottom-0 left-0 right-0 z-30 shrink-0">
+            <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl text-brand-red transition-colors">
+                <i data-lucide="home" class="w-5 h-5"></i>
+                <span class="text-[10px] font-bold">హోమ్</span>
+            </button>
+
+            <button onclick="switchTab('districts')" data-tab="districts" class="nav-btn flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl text-slate-500 dark:text-slate-400 transition-colors">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                <span class="text-[10px] font-semibold">జిల్లాలు</span>
+            </button>
+
+            <!-- Center Floating Publish Button -->
+            <button onclick="switchTab('publish')" data-tab="publish" class="nav-btn -mt-5 flex flex-col items-center gap-0.5 group">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-red to-rose-700 text-white shadow-lg shadow-red-600/35 flex items-center justify-center group-active:scale-95 transition-transform border-4 border-white dark:border-slate-900">
+                    <i data-lucide="plus" class="w-6 h-6"></i>
+                </div>
+                <span class="text-[10px] font-bold text-slate-700 dark:text-slate-300">ప్రచురించు</span>
+            </button>
+
+            <button onclick="switchTab('saved')" data-tab="saved" class="nav-btn flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl text-slate-500 dark:text-slate-400 transition-colors">
+                <i data-lucide="bookmark" class="w-5 h-5"></i>
+                <span class="text-[10px] font-semibold">సేవ్</span>
+            </button>
+
+            <button onclick="switchTab('myposts')" data-tab="myposts" class="nav-btn flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl text-slate-500 dark:text-slate-400 transition-colors">
+                <i data-lucide="file-text" class="w-5 h-5"></i>
+                <span class="text-[10px] font-semibold">నా పోస్ట్‌లు</span>
+            </button>
+        </nav>
+
+        <!-- FULL ARTICLE READER SLIDE-OVER MODAL -->
+        <div id="reader-modal" class="hidden absolute inset-0 z-50 bg-white dark:bg-slate-900 flex flex-col animate-slide-up">
+            <!-- Reader Top Bar -->
+            <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shrink-0">
+                <button onclick="closeReader()" class="p-2 -ml-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center gap-1 text-sm font-semibold">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    వెనుకకు
+                </button>
+                <div class="flex items-center gap-1">
+                    <button onclick="changeFontSize(-1)" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700">A-</button>
+                    <button onclick="changeFontSize(1)" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700">A+</button>
+                    <button onclick="shareCurrentArticle()" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200" title="లింక్ కాపీ చేయండి">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
+                    <button id="reader-bookmark-btn" onclick="toggleBookmarkCurrent()" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200" title="సేవ్ చేయండి">
+                        <i data-lucide="bookmark" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Reader Content Area -->
+            <div class="flex-1 overflow-y-auto no-scrollbar pb-16">
+                <div id="reader-visual" class="w-full h-52 relative flex items-end p-5 text-white"></div>
+
+                <div class="p-5">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span id="reader-category" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-red-100 dark:bg-red-900/30 text-brand-red"></span>
+                        <span id="reader-district" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center gap-1"></span>
+                        <span id="reader-breaking-badge" class="hidden px-2.5 py-1 rounded-md text-[11px] font-bold bg-brand-red text-white">బ్రేకింగ్ న్యూస్</span>
+                    </div>
+
+                    <h1 id="reader-title" class="text-xl font-extrabold leading-snug text-slate-900 dark:text-white mb-4"></h1>
+
+                    <div class="flex items-center justify-between py-3 border-y border-slate-200 dark:border-slate-800 mb-5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-brand-red font-bold text-sm" id="reader-author-avatar"></div>
+                            <div>
+                                <p id="reader-author" class="text-xs font-bold text-slate-800 dark:text-slate-200"></p>
+                                <p id="reader-time" class="text-[11px] text-slate-500 dark:text-slate-400"></p>
+                            </div>
+                        </div>
+                        <button onclick="likeCurrentArticle()" id="reader-like-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold hover:bg-red-50 hover:text-brand-red transition-colors">
+                            <i data-lucide="heart" class="w-4 h-4"></i>
+                            <span id="reader-likes-count">0</span>
+                        </button>
+                    </div>
+
+                    <div id="reader-content" class="text-slate-700 dark:text-slate-300 leading-relaxed space-y-4 text-[16px]"></div>
+
+                    <!-- Share Actions -->
+                    <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-3">
+                        <button onclick="shareOnWhatsApp()" class="bg-[#25D366] hover:bg-[#1fb858] text-white font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition-all">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            వాట్సాప్‌లో షేర్
+                        </button>
+                        <button onclick="shareCurrentArticle()" class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            లింక్ కాపీ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2.5 rounded-full text-xs font-bold shadow-xl flex items-center gap-2 whitespace-nowrap animate-fade-in">
+            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+            <span id="toast-msg"></span>
+        </div>
+
+        <!-- PROFILE / LOGIN MODAL -->
+        <div id="profile-modal" class="hidden absolute inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center animate-fade-in">
+            <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[88vh] overflow-y-auto no-scrollbar animate-slide-up">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="user-circle" class="w-5 h-5 text-brand-red"></i>
+                        ఖాతా / ప్రొఫైల్
+                    </h2>
+                    <button onclick="closeProfileModal()" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Logged In User View -->
+                <div id="profile-logged-in" class="hidden space-y-4">
+                    <div class="bg-slate-50 dark:bg-slate-800/80 rounded-2xl p-4 flex items-center gap-3 border border-slate-200 dark:border-slate-700">
+                        <div id="profile-avatar-lg" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-red to-rose-700 text-white font-extrabold text-lg flex items-center justify-center shrink-0"></div>
+                        <div class="min-w-0 flex-1">
+                            <p id="profile-name-display" class="text-sm font-extrabold text-slate-900 dark:text-white truncate"></p>
+                            <p id="profile-contact-display" class="text-xs text-slate-500 dark:text-slate-400 truncate"></p>
+                            <span id="profile-role-badge" class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-100 dark:bg-red-900/30 text-brand-red"></span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-2">
+                        <button onclick="openAdminPanelFromProfile()" class="w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-xs flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            అడ్మిన్ ప్యానెల్ తెరవండి
+                        </button>
+                        <button onclick="openApkGuideModal()" class="w-full py-3 px-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold text-xs flex items-center justify-center gap-2">
+                            <i data-lucide="smartphone" class="w-4 h-4"></i>
+                            యాప్‌ను ఇన్‌స్టాల్ / APK గైడ్
+                        </button>
+                        <button onclick="switchDemoRole()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-2">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                            పాత్ర మార్చండి (రిపోర్టర్ / అడ్మిన్)
+                        </button>
+                        <button onclick="handleLogout()" class="w-full py-2.5 px-4 rounded-xl text-red-600 dark:text-red-400 font-bold text-xs hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
+                            లాగ్ అవుట్ (Logout)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Login / Signup Form -->
+                <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">మీ పేరు <span class="text-brand-red">*</span></label>
+                        <input type="text" id="login-name" required placeholder="ఉదా: శ్రీనివాస్" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red/40">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">ఫోన్ నంబర్ లేదా ఈమెయిల్ <span class="text-brand-red">*</span></label>
+                        <input type="text" id="login-contact" required placeholder="9876543210 / email@example.com" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red/40">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">మీ పాత్ర (Role)</label>
+                        <select id="login-role" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red/40">
+                            <option value="పాఠకుడు">పాఠకుడు (Reader)</option>
+                            <option value="విలేకరి">విలేకరి (Reporter)</option>
+                            <option value="అడ్మిన్">అడ్మిన్ (Admin)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-brand-red hover:bg-red-700 text-white font-bold py-3 rounded-xl text-sm shadow-lg shadow-red-600/20 transition-all">
+                        లాగిన్ చేయండి
+                    </button>
+                    <div class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
+                        <button type="button" onclick="quickAdminDemoLogin()" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold text-xs flex items-center justify-center gap-2">
+                            <i data-lucide="shield" class="w-4 h-4 text-brand-red"></i>
+                            డెమో అడ్మిన్ లాగిన్ (పరీక్ష కోసం)
+                        </button>
+                        <button type="button" onclick="openApkGuideModal()" class="w-full py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 font-bold text-xs flex items-center justify-center gap-2">
+                            <i data-lucide="smartphone" class="w-4 h-4"></i>
+                            యాప్‌ను ఇన్‌స్టాల్ / APK గైడ్
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- APK / PWA INSTALL GUIDE MODAL -->
+        <div id="apk-modal" class="hidden absolute inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+            <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-slate-700">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="smartphone" class="w-5 h-5 text-emerald-600"></i>
+                        APK / యాప్ ఇన్‌స్టాల్ గైడ్
+                    </h3>
+                    <button onclick="closeApkGuideModal()" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="space-y-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">
+                        <p class="font-bold text-slate-900 dark:text-white mb-1">1. మొబైల్‌లో నేరుగా ఇన్‌స్టాల్ (PWA)</p>
+                        <p>ఈ ఫైల్‌ను Chrome బ్రౌజర్‌లో ఓపెన్ చేసి, పైన ఉన్న <strong>⋮ (మెనూ)</strong> నొక్కి <strong>"Add to Home screen"</strong> ఎంచుకోండి. ఇది యాప్‌లాగే మీ ఫోన్‌లో వస్తుంది.</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">
+                        <p class="font-bold text-slate-900 dark:text-white mb-1">2. APK ఫైల్‌గా మార్చడానికి</p>
+                        <p>డౌన్‌లోడ్ చేసిన <code>index.html</code> ఫైల్‌ను <strong>PWABuilder.com</strong>, <strong>AppsGeyser</strong> లేదా <strong>WebIntoApp</strong> లో అప్‌లోడ్ చేసి కేవలం 2 నిమిషాల్లో ఉచితంగా <strong>Android APK</strong> డౌన్‌లోడ్ చేసుకోవచ్చు.</p>
+                    </div>
+                </div>
+                <button onclick="closeApkGuideModal()" class="mt-4 w-full bg-brand-red text-white font-bold py-2.5 rounded-xl text-xs">
+                    సరే, అర్థమైంది
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- Categories & All 33 Telangana Districts ---
+        const CATEGORIES = [
+            "అన్నీ", "తాజా వార్తలు", "రాజకీయాలు", "హైదరాబాద్", "క్రీడలు",
+            "సినిమా", "వ్యవసాయం", "వ్యాపారం", "విద్య", "టెక్నాలజీ"
+        ];
+
+        const TELANGANA_DISTRICTS = [
+            "తెలంగాణ అంతటా", "ఆదిలాబాద్", "భద్రాద్రి కొత్తగూడెం", "హనుమకొండ", "హైదరాబాద్",
+            "జగిత్యాల", "జనగామ", "జయశంకర్ భూపాలపల్లి", "జోగులాంబ గద్వాల", "కామారెడ్డి",
+            "కరీంనగర్", "ఖమ్మం", "కొమురం భీమ్ ఆసిఫాబాద్", "మహబూబాబాద్", "మహబూబ్‌నగర్",
+            "మంచిర్యాల", "మెదక్", "మేడ్చల్-మల్కాజిగిరి", "ములుగు", "నాగర్‌కర్నూల్",
+            "నల్గొండ", "నారాయణపేట", "నిర్మల్", "నిజామాబాద్", "పెద్దపల్లి",
+            "రాజన్న సిరిసిల్ల", "రంగారెడ్డి", "సంగారెడ్డి", "సిద్దిపేట", "సూర్యాపేట",
+            "వికారాబాద్", "వనపర్తి", "వరంగల్", "యాదాద్రి భువనగిరి"
+        ];
+        const SPECIFIC_DISTRICTS = TELANGANA_DISTRICTS.filter(d => d !== "తెలంగాణ అంతటా");
+
+        const GRADIENTS = [
+            { class: "bg-gradient-to-br from-red-600 to-rose-900", icon: "flame" },
+            { class: "bg-gradient-to-br from-blue-600 to-indigo-900", icon: "cpu" },
+            { class: "bg-gradient-to-br from-emerald-500 to-teal-900", icon: "sprout" },
+            { class: "bg-gradient-to-br from-amber-500 to-orange-800", icon: "trending-up" },
+            { class: "bg-gradient-to-br from-purple-600 to-fuchsia-900", icon: "film" }
+        ];
+
+        const INITIAL_ARTICLES = [
+            {
+                id: "art-1",
+                title: "హైదరాబాద్ మెట్రో రెండవ దశకు భారీ నిధులు: పాతబస్తీ, ఎయిర్‌పోర్ట్ మార్గాల్లో పనులు వేగవంతం",
+                category: "హైదరాబాద్",
+                district: "హైదరాబాద్",
+                districts: ["హైదరాబాద్", "రంగారెడ్డి", "మేడ్చల్-మల్కాజిగిరి"],
+                isAllTelangana: false,
+                author: "రమేష్ కుమార్",
+                summary: "నగరంలో ట్రాఫిక్ రద్దీని తగ్గించేందుకు మెట్రో రెండవ దశ పనులను యుద్ధ ప్రాతిపదికన పూర్తి చేయాలని ప్రభుత్వం నిర్ణయించింది.",
+                content: "హైదరాబాద్ నగర ప్రజలకు మరో శుభవార్త అందింది. మెట్రో రైల్ రెండవ దశ విస్తరణ పనులకు సంబంధించి కీలక అనుమతులు మరియు నిధులు మంజూరయ్యాయి. ముఖ్యంగా ఎంజీబీఎస్ నుండి పాతబస్తీ మీదుగా ఫలక్‌నుమా వరకు మరియు శంషాబాద్ అంతర్జాతీయ విమానాశ్రయం వరకు మెట్రో మార్గాలను వేగంగా పూర్తి చేయాలని అధికారులు లక్ష్యంగా పెట్టుకున్నారు.\n\nఈ విస్తరణ పూర్తయితే రోజుకు మరో మూడు లక్షల మంది ప్రయాణికులు సురక్షితంగా, తక్కువ సమయంలో తమ గమ్యస్థానాలకు చేరుకోగలరని మెట్రో ఎండీ తెలిపారు.",
+                isBreaking: true,
+                gradientIdx: 0,
+                imageUrl: "",
+                likes: 184,
+                createdAt: Date.now() - 480000
+            },
+            {
+                id: "art-2",
+                title: "సదాశివపేట - సంగారెడ్డి పారిశ్రామిక కారిడార్‌లో కొత్త పెట్టుబడులు: యువతకు భారీ ఉపాధి",
+                category: "వ్యాపారం",
+                district: "సంగారెడ్డి",
+                districts: ["సంగారెడ్డి"],
+                isAllTelangana: false,
+                author: "మహేష్ యాదవ్",
+                summary: "సంగారెడ్డి జిల్లా సదాశివపేట పరిసర ప్రాంతాల్లో నూతన పరిశ్రమల స్థాపనతో స్థానిక యువతకు వేలాది ఉద్యోగాలు లభించనున్నాయి.",
+                content: "సంగారెడ్డి జిల్లా పారిశ్రామిక రంగంలో వేగంగా అభివృద్ధి చెందుతోంది. తాజాగా కొత్తగా మంజూరైన ఫార్మా, ఆటోమొబైల్ మరియు టెక్నాలజీ యూనిట్ల ద్వారా రానున్న రెండేళ్లలో వేలాది మంది యువతకు ప్రత్యక్ష, పరోక్ష ఉపాధి లభించనుందని అధికారులు తెలిపారు.\n\nజాతీయ రహదారి-65 వెంబడి మౌలిక వసతుల కల్పన వేగవంతం కావడంతో పెట్టుబడిదారులు సదాశివపేట వైపు మొగ్గు చూపుతున్నారు.",
+                isBreaking: false,
+                gradientIdx: 2,
+                imageUrl: "",
+                likes: 112,
+                createdAt: Date.now() - 1800000
+            },
+            {
+                id: "art-3",
+                title: "వరంగల్‌లో స్మార్ట్ సిటీ పనులు వేగవంతం: నూతన రోడ్లు, ఆధునిక డిజిటల్ లైబ్రరీ ప్రారంభం",
+                category: "రాజకీయాలు",
+                district: "వరంగల్",
+                districts: ["వరంగల్", "హనుమకొండ"],
+                isAllTelangana: false,
+                author: "శ్రావణి రెడ్డి",
+                summary: "ఓరుగల్లు నగరాన్ని ఆధునిక హంగులతో తీర్చిదిద్దేందుకు స్మార్ట్ సిటీ ప్రాజెక్టుల కింద పలు అభివృద్ధి పనులు ప్రారంభమయ్యాయి.",
+                content: "వరంగల్ నగర వాసులకు మెరుగైన సౌకర్యాలు కల్పించేందుకు ప్రభుత్వం ప్రత్యేక నిధులు విడుదల చేసింది. నగరంలోని ప్రధాన రహదారుల విస్తరణ, ఆధునిక వీధి దీపాలు మరియు విద్యార్థుల కోసం డిజిటల్ లైబ్రరీ అందుబాటులోకి రానున్నాయి.",
+                isBreaking: false,
+                gradientIdx: 1,
+                imageUrl: "",
+                likes: 94,
+                createdAt: Date.now() - 3600000
+            },
+            {
+                id: "art-4",
+                title: "వ్యవసాయ రంగంలో డ్రోన్ల వినియోగం: నిజామాబాద్ రైతులకు తగ్గుతున్న ఖర్చులు",
+                category: "వ్యవసాయం",
+                district: "నిజామాబాద్",
+                districts: ["నిజామాబాద్", "కామారెడ్డి"],
+                isAllTelangana: false,
+                author: "వెంకట్ నారాయణ",
+                summary: "ఆధునిక సాంకేతికతను అందిపుచ్చుకున్న రైతులు తక్కువ సమయంలోనే పంటలకు పురుగుమందులు పిచికారీ చేస్తున్నారు.",
+                content: "నిజామాబాద్ జిల్లాలోని రైతులు ఆధునిక వ్యవసాయ పద్ధతుల వైపు అడుగులు వేస్తున్నారు. డ్రోన్ల సహాయంతో కేవలం 10 నిమిషాల్లో ఎకరం పొలానికి మందులు పిచికారీ చేయడంతో కూలీల ఖర్చు మరియు సమయం ఆదా అవుతోందని రైతులు సంతోషం వ్యక్తం చేస్తున్నారు.",
+                isBreaking: false,
+                gradientIdx: 2,
+                imageUrl: "",
+                likes: 158,
+                createdAt: Date.now() - 7200000
+            },
+            {
+                id: "art-5",
+                title: "కరీంనగర్‌లో ఐటీ హబ్ విస్తరణ: రెండవ దశలో మరిన్ని సాఫ్ట్‌వేర్ కంపెనీల రాక",
+                category: "టెక్నాలజీ",
+                district: "కరీంనగర్",
+                districts: ["కరీంనగర్"],
+                isAllTelangana: false,
+                author: "సాయి కిరణ్",
+                summary: "ద్వితీయ శ్రేణి నగరాలైన కరీంనగర్‌లో ఐటీ రంగం వేగంగా విస్తరిస్తోంది.",
+                content: "కరీంనగర్ ఐటీ టవర్ రెండవ దశ నిర్మాణ పనులు శరవేగంగా జరుగుతున్నాయి. ఇప్పటికే పలు ప్రముఖ సాఫ్ట్‌వేర్ సంస్థలు తమ కార్యాలయాలను ప్రారంభించేందుకు ఆసక్తి చూపడంతో స్థానిక ఇంజనీరింగ్ విద్యార్థులకు సొంత ఊరిలోనే ఉద్యోగావకాశాలు లభించనున్నాయి.",
+                isBreaking: false,
+                gradientIdx: 1,
+                imageUrl: "",
+                likes: 132,
+                createdAt: Date.now() - 10800000
+            },
+            {
+                id: "art-6",
+                title: "టీ20 క్రికెట్‌లో భారత్ అద్భుత విజయం: తెలుగు తేజం మెరుపు ఇన్నింగ్స్",
+                category: "క్రీడలు",
+                district: "తెలంగాణ అంతటా",
+                districts: ["ALL"],
+                isAllTelangana: true,
+                author: "శ్రీనివాస్ రావు",
+                summary: "చివరి ఓవర్ వరకు ఉత్కంఠభరితంగా సాగిన మ్యాచ్‌లో భారత జట్టు అద్భుత విజయాన్ని నమోదు చేసింది.",
+                content: "భారత క్రికెట్ జట్టు మరోసారి తన ఆధిపత్యాన్ని చాటుకుంది. రసవత్తరంగా సాగిన టీ20 మ్యాచ్‌లో మన బౌలర్లు క్రమశిక్షణతో రాణించడంతో ప్రత్యర్థి జట్టు లక్ష్యానికి 14 పరుగుల దూరంలోనే ఆగిపోయింది.",
+                isBreaking: false,
+                gradientIdx: 3,
+                imageUrl: "",
+                likes: 267,
+                createdAt: Date.now() - 14400000
+            }
+        ];
+
+        // --- In-Memory State ---
+        let articles = [...INITIAL_ARTICLES];
+        let savedIds = [];
+        let likedIds = [];
+        let myPostIds = [];
+        let currentCategory = "అన్నీ";
+        let currentDistrict = "తెలంగాణ అంతటా";
+        let searchQuery = "";
+        let activeTab = "home";
+        let selectedGradientIdx = 0;
+        let currentReaderId = null;
+        let readerFontSize = 16;
+        let selectedPublishDistricts = new Set();
+        let currentUserProfile = null; // { name, contact, role }
+        let uploadedPhotoDataUrl = "";
+        let editingArticleId = null;
+
+        // Firebase State
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isCloudConnected = false;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'vaastavam-telugu-news';
+
+        // --- Helpers ---
+        function formatTimeAgo(timestamp) {
+            if (!timestamp) return "ఇప్పుడే";
+            const diffSec = Math.floor((Date.now() - timestamp) / 1000);
+            if (diffSec < 60) return "ఇప్పుడే";
+            const diffMin = Math.floor(diffSec / 60);
+            if (diffMin < 60) return `${diffMin} ని. క్రితం`;
+            const diffHr = Math.floor(diffMin / 60);
+            if (diffHr < 24) return `${diffHr} గం. క్రితం`;
+            const diffDay = Math.floor(diffHr / 24);
+            return `${diffDay} రోజుల క్రితం`;
+        }
+
+        function estimateReadTime(text = "") {
+            const words = text.trim().split(/\s+/).filter(Boolean).length;
+            const mins = Math.max(1, Math.ceil(words / 120));
+            return `${mins} ని. చదవడానికి`;
+        }
+
+        function matchesDistrictFilter(article, targetDistrict) {
+            if (!targetDistrict || targetDistrict === "తెలంగాణ అంతటా") return true;
+            if (article.isAllTelangana) return true;
+            if (Array.isArray(article.districts)) {
+                if (article.districts.includes("ALL") || article.districts.includes(targetDistrict)) return true;
+            }
+            return article.district === targetDistrict || article.district === "తెలంగాణ అంతటా";
+        }
+
+        function getDistrictBadgeLabel(article) {
+            if (article.isAllTelangana || (Array.isArray(article.districts) && article.districts.includes("ALL")) || article.district === "తెలంగాణ అంతటా") {
+                return "తెలంగాణ వ్యాప్తంగా (33 జిల్లాలు)";
+            }
+            if (Array.isArray(article.districts) && article.districts.length > 0) {
+                if (article.districts.length === 1) return article.districts[0];
+                if (article.districts.length >= SPECIFIC_DISTRICTS.length) return "తెలంగాణ వ్యాప్తంగా (33 జిల్లాలు)";
+                return `${article.districts[0]} +${article.districts.length - 1}`;
+            }
+            return article.district || "తెలంగాణ వ్యాప్తంగా (33 జిల్లాలు)";
+        }
+
+        // --- Firebase Initialization ---
+        async function initFirebase() {
+            const statusText = document.getElementById('live-status-text');
+            const statusDot = document.getElementById('live-status-dot');
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                    throw new Error("No firebase config");
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+                if (!currentUser) return;
+
+                isCloudConnected = true;
+                if (statusText) statusText.textContent = "నిజం... నిర్భయంగా... • లైవ్";
+                if (statusDot) statusDot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block pulse-dot";
+
+                const newsCol = collection(db, 'artifacts', appId, 'public', 'data', 'vaastavam_news');
+                onSnapshot(newsCol, (snapshot) => {
+                    const cloudArticles = [];
+                    snapshot.forEach((docSnap) => {
+                        cloudArticles.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    cloudArticles.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+                    if (cloudArticles.length > 0) {
+                        articles = cloudArticles;
+                    } else {
+                        articles = [...INITIAL_ARTICLES];
+                    }
+                    refreshActiveView();
+                }, (error) => {
+                    console.error("Firestore snapshot error:", error);
+                    isCloudConnected = false;
+                    refreshActiveView();
+                });
+            } catch (err) {
+                console.warn("Running in single-session mode:", err.message);
+                isCloudConnected = false;
+                if (statusText) statusText.textContent = "తెలంగాణ తాజా వార్తలు";
+                refreshActiveView();
+            }
+        }
+
+        function refreshActiveView() {
+            updateBreakingTicker();
+            if (activeTab === 'home') renderHome();
+            if (activeTab === 'saved') renderSaved();
+            if (activeTab === 'myposts') renderMyPosts();
+            if (activeTab === 'districts') renderDistrictsGrid();
+            if (activeTab === 'admin') renderAdminPanel();
+            if (currentReaderId) updateReaderLikeUI();
+        }
+
+        // --- App Boot ---
+        function initApp() {
+            populateDropdowns();
+            renderCategories();
+            renderDistrictsGrid();
+            refreshActiveView();
+            lucide.createIcons();
+            initFirebase();
+        }
+
+        function populateDropdowns() {
+            const homeSelect = document.getElementById('home-district-filter');
+            const pubCatSelect = document.getElementById('pub-category');
+
+            if (homeSelect) {
+                homeSelect.innerHTML = TELANGANA_DISTRICTS.map(d =>
+                    `<option value="${d}">${d === "తెలంగాణ అంతటా" ? "అన్ని జిల్లాలు (33 జిల్లాలు)" : d}</option>`
+                ).join('');
+            }
+            if (pubCatSelect) {
+                pubCatSelect.innerHTML = CATEGORIES.filter(c => c !== "అన్నీ").map(c => `<option value="${c}">${c}</option>`).join('');
+            }
+            renderPublishDistrictChecklist();
+        }
+
+        function renderPublishDistrictChecklist() {
+            const container = document.getElementById('pub-districts-checklist');
+            if (!container) return;
+            container.innerHTML = SPECIFIC_DISTRICTS.map(d => {
+                const checked = selectedPublishDistricts.has(d);
+                return `
+                    <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg border text-[11px] font-semibold cursor-pointer transition-all ${
+                        checked
+                        ? 'bg-red-50 dark:bg-red-900/30 border-brand-red text-brand-red'
+                        : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'
+                    }">
+                        <input type="checkbox" value="${d}" ${checked ? 'checked' : ''} onchange="togglePublishDistrict('${d}', this.checked)" class="w-3.5 h-3.5 accent-red-600 rounded shrink-0">
+                        <span class="truncate">${d}</span>
+                    </label>
+                `;
+            }).join('');
+            updateSelectedDistrictCount();
+        }
+
+        function toggleAllDistrictsMode(isAll) {
+            const picker = document.getElementById('pub-districts-picker');
+            if (picker) picker.classList.toggle('hidden', isAll);
+            if (!isAll && selectedPublishDistricts.size === 0) {
+                renderPublishDistrictChecklist();
+            }
+        }
+
+        function togglePublishDistrict(district, isChecked) {
+            if (isChecked) {
+                selectedPublishDistricts.add(district);
+            } else {
+                selectedPublishDistricts.delete(district);
+            }
+            renderPublishDistrictChecklist();
+        }
+
+        function selectAllPublishDistricts(selectAll) {
+            if (selectAll) {
+                SPECIFIC_DISTRICTS.forEach(d => selectedPublishDistricts.add(d));
+            } else {
+                selectedPublishDistricts.clear();
+            }
+            renderPublishDistrictChecklist();
+        }
+
+        function updateSelectedDistrictCount() {
+            const el = document.getElementById('pub-selected-count');
+            if (!el) return;
+            el.textContent = `${selectedPublishDistricts.size} / 33 జిల్లాలు ఎంచుకోబడ్డాయి`;
+        }
+
+        function renderDistrictsGrid() {
+            const grid = document.getElementById('districts-grid');
+            if (!grid) return;
+            grid.innerHTML = TELANGANA_DISTRICTS.map(d => {
+                const count = d === "తెలంగాణ అంతటా"
+                    ? articles.length
+                    : articles.filter(a => matchesDistrictFilter(a, d)).length;
+                const isActive = currentDistrict === d;
+                return `
+                    <button onclick="pickDistrictAndGoHome('${d}')" class="p-3 rounded-xl border text-left transition-all active:scale-[0.98] flex items-center justify-between ${
+                        isActive
+                        ? 'bg-red-50 dark:bg-red-900/25 border-brand-red text-brand-red'
+                        : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-brand-red/50'
+                    }">
+                        <span class="text-xs font-bold truncate">${d}</span>
+                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md ${isActive ? 'bg-brand-red text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300'}">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function pickDistrictAndGoHome(district) {
+            currentDistrict = district;
+            const homeSelect = document.getElementById('home-district-filter');
+            if (homeSelect) homeSelect.value = district;
+            switchTab('home');
+        }
+
+        function selectDistrict(district) {
+            currentDistrict = district;
+            renderHome();
+        }
+
+        function updateBreakingTicker() {
+            const tickerEl = document.getElementById('breaking-ticker-text');
+            if (!tickerEl) return;
+            const breakingItems = articles.filter(a => a.isBreaking);
+            const source = breakingItems.length > 0 ? breakingItems : articles.slice(0, 3);
+            if (source.length > 0) {
+                tickerEl.textContent = source.map(a => `• [${getDistrictBadgeLabel(a)}] ${a.title}`).join('   ');
+            }
+        }
+
+        // --- Theme Toggle ---
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            const icon = document.getElementById('theme-icon');
+            if (icon) icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
+        // --- Tabs ---
+        function switchTab(tab) {
+            activeTab = tab;
+            ['home', 'districts', 'publish', 'saved', 'myposts', 'admin'].forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) el.classList.add('hidden');
+            });
+            const activeEl = document.getElementById(`view-${tab}`);
+            if (activeEl) activeEl.classList.remove('hidden');
+            document.getElementById('main-content').scrollTop = 0;
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const t = btn.getAttribute('data-tab');
+                if (t === 'publish') return;
+                if (t === tab) {
+                    btn.classList.remove('text-slate-500', 'dark:text-slate-400');
+                    btn.classList.add('text-brand-red');
+                } else {
+                    btn.classList.add('text-slate-500', 'dark:text-slate-400');
+                    btn.classList.remove('text-brand-red');
+                }
+            });
+
+            refreshActiveView();
+            lucide.createIcons();
+        }
+
+        // --- Search ---
+        function toggleSearch() {
+            const bar = document.getElementById('search-bar-container');
+            bar.classList.toggle('hidden');
+            if (!bar.classList.contains('hidden')) {
+                document.getElementById('search-input').focus();
+                if (activeTab !== 'home') switchTab('home');
+            }
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            document.getElementById('clear-search-btn').classList.toggle('hidden', searchQuery.length === 0);
+            renderHome();
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            handleSearch('');
+        }
+
+        // --- Categories ---
+        function renderCategories() {
+            const container = document.getElementById('category-chips');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === currentCategory;
+                return `
+                    <button onclick="selectCategory('${cat}')" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition-all shrink-0 ${
+                        isActive
+                        ? 'bg-brand-red text-white shadow-sm shadow-red-500/30'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                    }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            currentCategory = cat;
+            renderCategories();
+            renderHome();
+        }
+
+        // --- Card Visual Builder ---
+        function getVisualHtml(article, sizeClass = "w-24 h-24 rounded-xl") {
+            const grad = GRADIENTS[article.gradientIdx || 0] || GRADIENTS[0];
+            if (article.imageUrl && article.imageUrl.trim() !== '') {
+                return `
+                    <div class="${sizeClass} overflow-hidden shrink-0 relative ${grad.class}">
+                        <img src="${article.imageUrl}" alt="${article.title}" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                    </div>
+                `;
+            }
+            return `
+                <div class="${sizeClass} ${grad.class} shrink-0 flex items-center justify-center text-white/90 shadow-inner relative overflow-hidden">
+                    <div class="absolute -right-3 -bottom-3 w-12 h-12 rounded-full bg-white/10"></div>
+                    <i data-lucide="${grad.icon}" class="w-7 h-7 relative z-10"></i>
+                </div>
+            `;
+        }
+
+        // --- Render Home Feed ---
+        function renderHome() {
+            const filtered = articles.filter(a => {
+                const matchCat = currentCategory === "అన్నీ" ||
+                    currentCategory === "తాజా వార్తలు" ||
+                    a.category === currentCategory;
+                const matchDistrict = matchesDistrictFilter(a, currentDistrict);
+                const districtLabel = getDistrictBadgeLabel(a).toLowerCase();
+                const matchSearch = searchQuery === "" ||
+                    (a.title || "").toLowerCase().includes(searchQuery) ||
+                    (a.summary || "").toLowerCase().includes(searchQuery) ||
+                    districtLabel.includes(searchQuery) ||
+                    (a.district || "").toLowerCase().includes(searchQuery) ||
+                    (a.author || "").toLowerCase().includes(searchQuery);
+                return matchCat && matchDistrict && matchSearch;
+            });
+
+            const heroContainer = document.getElementById('hero-container');
+            const listContainer = document.getElementById('news-feed-list');
+            const headingEl = document.getElementById('feed-heading');
+            const countEl = document.getElementById('article-count');
+
+            const label = currentDistrict === "తెలంగాణ అంతటా"
+                ? (currentCategory === "అన్నీ" ? "తాజా వార్తలు" : currentCategory)
+                : `${currentDistrict} వార్తలు`;
+            headingEl.innerHTML = `<span class="w-1 h-4 bg-brand-red rounded-full"></span> ${label}`;
+            countEl.textContent = `${filtered.length} వార్తలు`;
+
+            let heroArticle = null;
+            if (searchQuery === "" && filtered.length > 0) {
+                heroArticle = filtered.find(a => a.isBreaking) || filtered[0];
+            }
+
+            if (heroArticle) {
+                const grad = GRADIENTS[heroArticle.gradientIdx || 0] || GRADIENTS[0];
+                const isSaved = savedIds.includes(heroArticle.id);
+                const timeText = formatTimeAgo(heroArticle.createdAt);
+                heroContainer.innerHTML = `
+                    <article onclick="openReader('${heroArticle.id}')" class="relative rounded-2xl overflow-hidden shadow-lg cursor-pointer group ${grad.class} min-h-[215px] flex flex-col justify-end p-4 text-white">
+                        ${heroArticle.imageUrl ? `<img src="${heroArticle.imageUrl}" class="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'">` : ''}
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/40 to-transparent"></div>
+                        <div class="relative z-10">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="inline-flex items-center gap-1 bg-brand-red text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md shadow">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-white pulse-dot"></span>
+                                        ${heroArticle.isBreaking ? 'బ్రేకింగ్ న్యూస్' : heroArticle.category}
+                                    </span>
+                                    <span class="bg-black/45 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-0.5 rounded-md">${getDistrictBadgeLabel(heroArticle)}</span>
+                                </div>
+                                <button onclick="event.stopPropagation(); toggleBookmark('${heroArticle.id}')" class="p-1.5 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 transition-colors">
+                                    <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-white' : ''}"></i>
+                                </button>
+                            </div>
+                            <h2 class="text-base font-extrabold leading-snug line-clamp-2 mb-1.5 group-hover:underline decoration-2 underline-offset-2">${heroArticle.title}</h2>
+                            <div class="flex items-center gap-2 text-[11px] text-slate-200/90">
+                                <span>${heroArticle.author}</span>
+                                <span>•</span>
+                                <span>${timeText}</span>
+                                <span>•</span>
+                                <span>${estimateReadTime(heroArticle.content)}</span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            } else {
+                heroContainer.innerHTML = '';
+            }
+
+            const listArticles = heroArticle ? filtered.filter(a => a.id !== heroArticle.id) : filtered;
+            if (listArticles.length === 0 && !heroArticle) {
+                listContainer.innerHTML = `
+                    <div class="text-center py-12 bg-white dark:bg-slate-800/50 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+                        <i data-lucide="search-x" class="w-10 h-10 text-slate-400 mx-auto mb-2"></i>
+                        <p class="text-sm font-bold text-slate-700 dark:text-slate-300">ఈ విభాగంలో వార్తలు ఇంకా లేవు</p>
+                        <button onclick="switchTab('publish')" class="mt-3 px-4 py-2 bg-brand-red text-white text-xs font-bold rounded-xl shadow">మొదటి వార్త ప్రచురించండి</button>
+                    </div>
+                `;
+            } else {
+                listContainer.innerHTML = listArticles.map(art => buildNewsCardHtml(art)).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function buildNewsCardHtml(article, showDelete = false) {
+            const isSaved = savedIds.includes(article.id);
+            const timeText = formatTimeAgo(article.createdAt);
+            return `
+                <article onclick="openReader('${article.id}')" class="bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-3 flex gap-3 shadow-sm hover:shadow-md transition-all cursor-pointer active:scale-[0.99]">
+                    ${getVisualHtml(article, "w-24 h-24 rounded-xl")}
+                    <div class="flex-1 min-w-0 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-1.5 mb-1">
+                                <div class="flex items-center gap-1 min-w-0">
+                                    <span class="text-[10px] font-bold text-brand-red bg-red-50 dark:bg-red-900/20 px-1.5 py-0.5 rounded-md truncate">${article.category}</span>
+                                    <span class="text-[10px] font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 px-1.5 py-0.5 rounded-md truncate">${getDistrictBadgeLabel(article)}</span>
+                                </div>
+                                <div class="flex items-center gap-0.5 shrink-0">
+                                    ${showDelete ? `
+                                        <button onclick="event.stopPropagation(); deleteArticle('${article.id}')" class="p-1 text-slate-400 hover:text-red-600 transition-colors" title="తొలగించండి">
+                                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                        </button>
+                                    ` : ''}
+                                    <button onclick="event.stopPropagation(); toggleBookmark('${article.id}')" class="p-1 ${isSaved ? 'text-brand-red' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'} transition-colors" title="సేవ్ చేయండి">
+                                        <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug line-clamp-2">${article.title}</h3>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
+                            <span class="truncate max-w-[95px]">${article.author}</span>
+                            <span class="shrink-0">${timeText}</span>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderSaved() {
+            const container = document.getElementById('saved-list');
+            const savedArticles = articles.filter(a => savedIds.includes(a.id));
+            if (savedArticles.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-14 bg-white dark:bg-slate-800/50 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+                        <i data-lucide="bookmark" class="w-10 h-10 text-slate-400 mx-auto mb-2"></i>
+                        <p class="text-sm font-bold text-slate-700 dark:text-slate-300">సేవ్ చేసిన వార్తలు ఏవీ లేవు</p>
+                        <p class="text-xs text-slate-500 mt-1">మీకు నచ్చిన వార్తలపై బుక్‌మార్క్ నొక్కి ఇక్కడ భద్రపరచండి.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = savedArticles.map(art => buildNewsCardHtml(art)).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function renderMyPosts() {
+            const container = document.getElementById('myposts-list');
+            const myArticles = articles.filter(a => a.isUserPost || myPostIds.includes(a.id) || (currentUser && a.authorUid === currentUser.uid));
+            if (myArticles.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-14 bg-white dark:bg-slate-800/50 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+                        <i data-lucide="pen-tool" class="w-10 h-10 text-slate-400 mx-auto mb-2"></i>
+                        <p class="text-sm font-bold text-slate-700 dark:text-slate-300">మీరు ఇంకా ఏ వార్తా ప్రచురించలేదు</p>
+                        <button onclick="switchTab('publish')" class="mt-3 px-4 py-2 bg-brand-red text-white text-xs font-bold rounded-xl shadow">మొదటి వార్త ప్రచురించండి</button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = myArticles.map(art => buildNewsCardHtml(art, true)).join('');
+            }
+            lucide.createIcons();
+        }
+
+        // --- Publish Logic ---
+        function selectGradient(idx) {
+            selectedGradientIdx = idx;
+            document.querySelectorAll('.grad-opt').forEach(btn => {
+                if (parseInt(btn.dataset.idx) === idx) {
+                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-brand-red', 'dark:ring-offset-slate-900');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-offset-2', 'ring-brand-red', 'dark:ring-offset-slate-900');
+                }
+            });
+        }
+
+        async function handlePublishSubmit(e) {
+            e.preventDefault();
+            const isAllToggle = document.getElementById('pub-all-districts').checked;
+            let chosenDistricts = [];
+            let isAllTelangana = isAllToggle;
+
+            if (isAllToggle) {
+                chosenDistricts = ["ALL"];
+                isAllTelangana = true;
+            } else {
+                chosenDistricts = Array.from(selectedPublishDistricts);
+                if (chosenDistricts.length === 0) {
+                    showToast("కనీసం ఒక జిల్లాను ఎంచుకోండి లేదా 33 జిల్లాల ఆప్షన్ ఆన్ చేయండి.");
+                    return;
+                }
+                if (chosenDistricts.length >= SPECIFIC_DISTRICTS.length) {
+                    chosenDistricts = ["ALL"];
+                    isAllTelangana = true;
+                }
+            }
+
+            const btn = document.getElementById('pub-submit-btn');
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<span>ప్రచురిస్తోంది...</span>`;
+
+            const newArticleData = {
+                title: document.getElementById('pub-title').value.trim(),
+                category: document.getElementById('pub-category').value,
+                district: isAllTelangana ? "తెలంగాణ అంతటా" : chosenDistricts[0],
+                districts: chosenDistricts,
+                isAllTelangana: isAllTelangana,
+                author: document.getElementById('pub-author').value.trim(),
+                summary: document.getElementById('pub-summary').value.trim(),
+                content: document.getElementById('pub-content').value.trim(),
+                imageUrl: uploadedPhotoDataUrl || document.getElementById('pub-image-url').value.trim(),
+                gradientIdx: selectedGradientIdx,
+                isBreaking: document.getElementById('pub-breaking').checked,
+                verified: currentUserProfile?.role === 'అడ్మిన్',
+                likes: 1,
+                createdAt: Date.now(),
+                authorUid: currentUser ? currentUser.uid : 'local'
+            };
+
+            const successMsg = editingArticleId
+                ? "వార్త విజయవంతంగా సవరించబడింది!"
+                : (isAllTelangana
+                    ? "వార్త 33 జిల్లాలలో విజయవంతంగా ప్రచురించబడింది!"
+                    : `వార్త ${chosenDistricts.length} జిల్లాలలో విజయవంతంగా ప్రచురించబడింది!`);
+
+            try {
+                if (editingArticleId) {
+                    const target = articles.find(a => a.id === editingArticleId);
+                    if (target) Object.assign(target, newArticleData, { id: editingArticleId, createdAt: target.createdAt, likes: target.likes });
+                    if (isCloudConnected && db && currentUser && !editingArticleId.startsWith('art-')) {
+                        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vaastavam_news', editingArticleId), newArticleData);
+                    }
+                    editingArticleId = null;
+                    showToast(successMsg);
+                } else if (isCloudConnected && db && currentUser) {
+                    const newsCol = collection(db, 'artifacts', appId, 'public', 'data', 'vaastavam_news');
+                    const docRef = await addDoc(newsCol, newArticleData);
+                    myPostIds.push(docRef.id);
+                    showToast(successMsg);
+                } else {
+                    const localArticle = { id: 'user-' + Date.now(), isUserPost: true, ...newArticleData };
+                    articles.unshift(localArticle);
+                    myPostIds.push(localArticle.id);
+                    showToast(successMsg);
+                }
+            } catch (err) {
+                console.error("Publish error:", err);
+                showToast("ప్రచురణలో లోపం జరిగింది. మళ్ళీ ప్రయత్నించండి.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+                document.getElementById('publish-form').reset();
+                removeUploadedPhoto();
+                document.getElementById('pub-all-districts').checked = true;
+                selectedPublishDistricts.clear();
+                toggleAllDistrictsMode(true);
+                renderPublishDistrictChecklist();
+                selectGradient(0);
+                currentCategory = "అన్నీ";
+                currentDistrict = "తెలంగాణ అంతటా";
+                const homeSelect = document.getElementById('home-district-filter');
+                if (homeSelect) homeSelect.value = "తెలంగాణ అంతటా";
+                renderCategories();
+                switchTab('home');
+            }
+        }
+
+        // --- Photo Upload with Compression ---
+        function handlePhotoUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 720;
+                    const scale = Math.min(1, MAX_WIDTH / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    uploadedPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+                    const preview = document.getElementById('pub-photo-preview');
+                    const container = document.getElementById('pub-photo-preview-container');
+                    if (preview && container) {
+                        preview.src = uploadedPhotoDataUrl;
+                        container.classList.remove('hidden');
+                    }
+                    showToast("ఫోటో అప్‌లోడ్ పూర్తయింది!");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeUploadedPhoto() {
+            uploadedPhotoDataUrl = "";
+            const input = document.getElementById('pub-photo-file');
+            const container = document.getElementById('pub-photo-preview-container');
+            if (input) input.value = "";
+            if (container) container.classList.add('hidden');
+        }
+
+        // --- User Profile & Login ---
+        function openProfileModal() {
+            updateProfileModalUI();
+            document.getElementById('profile-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profile-modal').classList.add('hidden');
+        }
+
+        function updateProfileModalUI() {
+            const loggedInView = document.getElementById('profile-logged-in');
+            const loginForm = document.getElementById('login-form');
+            const headerAvatar = document.getElementById('header-user-avatar');
+
+            if (currentUserProfile) {
+                loggedInView.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+                document.getElementById('profile-avatar-lg').textContent = currentUserProfile.name.charAt(0).toUpperCase();
+                document.getElementById('profile-name-display').textContent = currentUserProfile.name;
+                document.getElementById('profile-contact-display').textContent = currentUserProfile.contact;
+                document.getElementById('profile-role-badge').textContent = currentUserProfile.role;
+                if (headerAvatar) headerAvatar.textContent = currentUserProfile.name.charAt(0).toUpperCase();
+            } else {
+                loggedInView.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+                if (headerAvatar) headerAvatar.innerHTML = `<i data-lucide="user" class="w-4 h-4"></i>`;
+            }
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            currentUserProfile = {
+                name: document.getElementById('login-name').value.trim(),
+                contact: document.getElementById('login-contact').value.trim(),
+                role: document.getElementById('login-role').value
+            };
+            const pubAuthor = document.getElementById('pub-author');
+            if (pubAuthor && !pubAuthor.value) pubAuthor.value = currentUserProfile.name;
+            updateProfileModalUI();
+            showToast(`${currentUserProfile.name} (${currentUserProfile.role}) లాగిన్ అయ్యారు!`);
+            lucide.createIcons();
+        }
+
+        function quickAdminDemoLogin() {
+            currentUserProfile = {
+                name: "వాస్తవం అడ్మిన్",
+                contact: "admin@vaastavam.in",
+                role: "అడ్మిన్"
+            };
+            updateProfileModalUI();
+            closeProfileModal();
+            switchTab('admin');
+            showToast("అడ్మిన్ మోడ్ ఆన్ చేయబడింది!");
+        }
+
+        function switchDemoRole() {
+            if (!currentUserProfile) return;
+            currentUserProfile.role = currentUserProfile.role === 'అడ్మిన్' ? 'విలేకరి' : 'అడ్మిన్';
+            updateProfileModalUI();
+            showToast(`పాత్ర "${currentUserProfile.role}" గా మార్చబడింది.`);
+        }
+
+        function handleLogout() {
+            currentUserProfile = null;
+            updateProfileModalUI();
+            if (activeTab === 'admin') switchTab('home');
+            showToast("విజయవంతంగా లాగ్ అవుట్ అయ్యారు.");
+            lucide.createIcons();
+        }
+
+        function openAdminPanelFromProfile() {
+            closeProfileModal();
+            switchTab('admin');
+        }
+
+        function openApkGuideModal() {
+            document.getElementById('apk-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeApkGuideModal() {
+            document.getElementById('apk-modal').classList.add('hidden');
+        }
+
+        // --- Admin Panel ---
+        function renderAdminPanel() {
+            const statsEl = document.getElementById('admin-stats');
+            const listEl = document.getElementById('admin-articles-list');
+            if (!statsEl || !listEl) return;
+
+            const total = articles.length;
+            const breaking = articles.filter(a => a.isBreaking).length;
+            const allDist = articles.filter(a => a.isAllTelangana || (Array.isArray(a.districts) && a.districts.includes("ALL"))).length;
+            const today = articles.filter(a => (Date.now() - (a.createdAt || 0)) < 86400000).length;
+
+            statsEl.innerHTML = `
+                <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-3">
+                    <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">మొత్తం వార్తలు</p>
+                    <p class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">${total}</p>
+                </div>
+                <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/40 rounded-2xl p-3">
+                    <p class="text-[11px] font-semibold text-brand-red">బ్రేకింగ్ న్యూస్</p>
+                    <p class="text-xl font-extrabold text-brand-red mt-0.5">${breaking}</p>
+                </div>
+                <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-3">
+                    <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">అన్ని జిల్లాల వార్తలు</p>
+                    <p class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">${allDist}</p>
+                </div>
+                <div class="bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800/40 rounded-2xl p-3">
+                    <p class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">ఈరోజు ప్రచురించినవి</p>
+                    <p class="text-xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-0.5">${today}</p>
+                </div>
+            `;
+
+            listEl.innerHTML = articles.map(art => `
+                <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-1 mb-1">
+                                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">${getDistrictBadgeLabel(art)}</span>
+                                ${art.isBreaking ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-red text-white">బ్రేకింగ్</span>` : ''}
+                                ${art.verified ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">✓ ఆమోదించబడింది</span>` : ''}
+                            </div>
+                            <p class="text-xs font-bold text-slate-900 dark:text-white line-clamp-2">${art.title}</p>
+                            <p class="text-[10px] text-slate-500 mt-0.5">${art.author} • ${formatTimeAgo(art.createdAt)}</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-700">
+                        <button onclick="adminToggleVerify('${art.id}')" class="py-1.5 px-1 rounded-lg text-[10px] font-bold ${art.verified ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200'}">
+                            ${art.verified ? '✓ ఆమోదం' : 'ఆమోదించు'}
+                        </button>
+                        <button onclick="adminToggleBreaking('${art.id}')" class="py-1.5 px-1 rounded-lg text-[10px] font-bold ${art.isBreaking ? 'bg-brand-red text-white' : 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200'}">
+                            బ్రేకింగ్
+                        </button>
+                        <button onclick="adminEditArticle('${art.id}')" class="py-1.5 px-1 rounded-lg text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
+                            సవరించు
+                        </button>
+                        <button onclick="deleteArticle('${art.id}')" class="py-1.5 px-1 rounded-lg text-[10px] font-bold bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-300">
+                            తొలగించు
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        async function adminToggleVerify(id) {
+            const art = articles.find(a => a.id === id);
+            if (!art) return;
+            art.verified = !art.verified;
+            if (isCloudConnected && db && currentUser && !id.startsWith('art-')) {
+                try { await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vaastavam_news', id), { verified: art.verified }); } catch (e) {}
+            }
+            refreshActiveView();
+            showToast(art.verified ? "వార్త ఆమోదించబడింది!" : "ఆమోదం తొలగించబడింది.");
+        }
+
+        async function adminToggleBreaking(id) {
+            const art = articles.find(a => a.id === id);
+            if (!art) return;
+            art.isBreaking = !art.isBreaking;
+            if (isCloudConnected && db && currentUser && !id.startsWith('art-')) {
+                try { await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vaastavam_news', id), { isBreaking: art.isBreaking }); } catch (e) {}
+            }
+            refreshActiveView();
+            showToast(art.isBreaking ? "బ్రేకింగ్ న్యూస్‌గా గుర్తించబడింది!" : "బ్రేకింగ్ న్యూస్ ఆఫ్ చేయబడింది.");
+        }
+
+        function adminEditArticle(id) {
+            const art = articles.find(a => a.id === id);
+            if (!art) return;
+            editingArticleId = id;
+            document.getElementById('pub-title').value = art.title || '';
+            document.getElementById('pub-category').value = art.category || 'తాజా వార్తలు';
+            document.getElementById('pub-author').value = art.author || '';
+            document.getElementById('pub-summary').value = art.summary || '';
+            document.getElementById('pub-content').value = art.content || '';
+            document.getElementById('pub-image-url').value = (art.imageUrl && !art.imageUrl.startsWith('data:')) ? art.imageUrl : '';
+            document.getElementById('pub-breaking').checked = !!art.isBreaking;
+            if (art.imageUrl && art.imageUrl.startsWith('data:')) {
+                uploadedPhotoDataUrl = art.imageUrl;
+                document.getElementById('pub-photo-preview').src = art.imageUrl;
+                document.getElementById('pub-photo-preview-container').classList.remove('hidden');
+            } else {
+                removeUploadedPhoto();
+            }
+            const isAll = !!art.isAllTelangana || (Array.isArray(art.districts) && art.districts.includes("ALL"));
+            document.getElementById('pub-all-districts').checked = isAll;
+            selectedPublishDistricts = new Set(isAll ? [] : (Array.isArray(art.districts) ? art.districts : [art.district]));
+            toggleAllDistrictsMode(isAll);
+            renderPublishDistrictChecklist();
+            selectGradient(art.gradientIdx || 0);
+            switchTab('publish');
+            showToast("వార్తను సవరించి మళ్ళీ ప్రచురించండి.");
+        }
+
+        // Expose functions globally for inline HTML handlers
+        window.switchTab = switchTab;
+        window.toggleSearch = toggleSearch;
+        window.handleSearch = handleSearch;
+        window.clearSearch = clearSearch;
+        window.toggleTheme = toggleTheme;
+        window.selectCategory = selectCategory;
+        window.selectDistrict = selectDistrict;
+        window.pickDistrictAndGoHome = pickDistrictAndGoHome;
+        window.toggleAllDistrictsMode = toggleAllDistrictsMode;
+        window.togglePublishDistrict = togglePublishDistrict;
+        window.selectAllPublishDistricts = selectAllPublishDistricts;
+        window.selectGradient = selectGradient;
+        window.handlePublishSubmit = handlePublishSubmit;
+        window.deleteArticle = deleteArticle;
+        window.toggleBookmark = toggleBookmark;
+        window.toggleBookmarkCurrent = toggleBookmarkCurrent;
+        window.openReader = openReader;
+        window.closeReader = closeReader;
+        window.likeCurrentArticle = likeCurrentArticle;
+        window.changeFontSize = changeFontSize;
+        window.shareCurrentArticle = shareCurrentArticle;
+        window.shareOnWhatsApp = shareOnWhatsApp;
+        window.handlePhotoUpload = handlePhotoUpload;
+        window.removeUploadedPhoto = removeUploadedPhoto;
+        window.openProfileModal = openProfileModal;
+        window.closeProfileModal = closeProfileModal;
+        window.handleLoginSubmit = handleLoginSubmit;
+        window.quickAdminDemoLogin = quickAdminDemoLogin;
+        window.switchDemoRole = switchDemoRole;
+        window.handleLogout = handleLogout;
+        window.openAdminPanelFromProfile = openAdminPanelFromProfile;
+        window.openApkGuideModal = openApkGuideModal;
+        window.closeApkGuideModal = closeApkGuideModal;
+        window.adminToggleVerify = adminToggleVerify;
+        window.adminToggleBreaking = adminToggleBreaking;
+        window.adminEditArticle = adminEditArticle;
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
